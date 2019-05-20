@@ -6,10 +6,9 @@ Step 1: Declare and Initialize ImagePreview.
 ArrayList<Uri> arrayList = new ArrayList<>();
 //add uri to arrayList
 
-ImagePreviewConfig config = new ImagePreviewConfig().setAllowAddButton(true);
+ImagePreviewConfig config = new ImagePreviewConfig().setAllowAddButton(true).setUris(arrayList);
 
 ImagePreview.with(this)
-        .setUris(arrayList)
         .setConfig(config)
         .setListener(new ImagePreview.ImagePreviewImpl.OnImagePreviewListener() {
             @Override
@@ -30,10 +29,9 @@ ImagePreview.with(this)
 val arrayList = arrayListOf<Uri>()
 //add uri to arrayList
 
-val config = ImagePreviewConfig().setAllowAddButton(true)
+val config = ImagePreviewConfig().setAllowAddButton(true).setUris(arrayList)
 
 ImagePreview.with(this)
-    .setUris(arrayList)
     .setConfig(config)
     .setListener(object : ImagePreview.ImagePreviewImpl.OnImagePreviewListener{
         override fun onDone(data: ArrayList<Uri>) {
@@ -57,7 +55,17 @@ It is use to set the configuration.
 
 eg.
 ```java
-//Pick single file with confirmation dialog and set extentions arguments
-ImagePreviewConfig config = new ImagePreviewConfig().setAllowAddButton(true);
+//allow add button and set uri list
+ImagePreviewConfig config = new ImagePreviewConfig().setAllowAddButton(true).setUris(arrayList);
+
+```
+
+#### 2. Manually dismissing ImagePreview:
+
+```java
+ImagePreview.ImagePreviewImpl imagePreview = ImagePreview.with(this);
+
+//note: always use same instance from which you started imagePreview
+imagePreview.dismissImagePreview();
 
 ```
